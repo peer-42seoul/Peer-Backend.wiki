@@ -163,7 +163,7 @@
 
 ## /user-logout
 * 작성자 junssong
-* 로그이아수을 진행합니다.
+* 로그아웃을 진행합니다.
 * /logout 이렇게 했더니 login으로 리다이렉트 되는 문제 때문에 api명 변경
 accessToken을 받아서 redis에 남은 만료시간까지 저장해서 추후에 다시 쓰이는일 방지
 
