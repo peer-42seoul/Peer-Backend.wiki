@@ -70,12 +70,7 @@
 3. 프로필 이미지 삭제, 기본 이미지로 변경 : `DELETE` /profile/image/{userId}
 4. 프로필 이미지 다운로드 : `GET` /profile/image/{userId}/download
 5. 개인정보 표시 : `GET` /profile/me/{userId}
-6. 상대 개인정보 표시 : `GET` /profile/other/{userId}
 7. 개인정보 수정 : `POST` /profile/me/{userId}
-8. 이메일 인증코드 요청 : `GET` /profile/email/{userId}
-9. 이메일 인증코드 확인 : `GET` /profile/email/{userId}/code
-10. 휴대전화 인증코드 요청 : `GET` /profile/phone/{userId}
-11. 휴대전화 인증코드 확인 : `GET` /profile/phone/{userId}/code
 12. 자기소개 편집 : `POST` /profile/intro/{userId}
 13. 푸쉬 알람 설정 : `POST` /profile/alarm/{userId}
 14. 링크 조회 : `GET` /profile/link/{userId}
