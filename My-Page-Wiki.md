@@ -80,6 +80,13 @@
 7. 프로필 이미지 수정 : `GET` /profile/{userId}/image
 8. 자기소개 수정 : `POST` /profile/{userId}/intro
 9. 링크 수정 : `POST` /profile/{userId}/link
+<!-- 10. 알람 설정 : `POST` /alarm/{userId}
+11. 알람 키워드 조회 : `GET` /alarm-keyword/{userId}
+12. 알람 키워드 등록 : `POST` /alarm-keyword/{userId}
+13. 알람 키워드 삭제 : `DELETE` /alarm-keyword/{userId}
+14. 관심 리스트 조회 : `GET` /list/{userId}
+15. 관심 리스트 등록 : `POST` /list/{userId}
+16. 관심 리스트 삭제 : `DELETE` /list{userId} -->
 
 ## 다른 모듈과 상호작용 포인트
 - - 
