@@ -7,7 +7,7 @@
 
 ## 비즈니스 요구사항
 ### 목적 
-- 사용자의 개인 정보 및 알람, 관심있는 스터디나 프로젝트를 관리한다.
+- 사용자의 개인정보와 프로필, 알람, 관심 리스트를 관리한다.
 
 ### 요구사항
 #### 기능명세
@@ -26,9 +26,10 @@
   - 푸쉬 알람과 이메일 알람을 설정할 수 있다.
   - 등록된 알람 키워드 목록을 조회, 등록, 수정, 삭제할 수 있다.
 - 관심 리스트 페이지
-  - 관심이 가는 스터디나 프로젝트를 조회, 등록, 삭제할 수 있다. -->
+  - 관심 리스트를 조회, 등록, 삭제할 수 있다. -->
 
 #### 성능명세
+- -
 
 ## 아키텍처 설계
 ### 모듈 구성
@@ -37,18 +38,18 @@
     - PersonalInfoController : 개인정보
     - ProfileController : 프로필
     - AlarmController : 알람 키워드
-    - InterestedProjectController : 관심있는 스터디/프로젝트
+    - InterestedProjectController : 관심있는 리스트
 2. Service : 비즈니스 로직 수행
     - ProfileImageService : 프로필 이미지조회, 등록, 수정, 삭제와 초기화, 다운로드
     - PersonalInfoService : 개인정보조회, 42인증, 비밀번호 수정
     - ProfileService : 프로필 조회, 닉네임 수정, 닉네임 중복 확인, 프로필 이미지 수정, 자기소개 수정, 링크 수정
     - AlarmService : 알람 키워드조회, 등록, 삭제
-    - InterestedProjectService : 관심있는 스터디/프로젝트 조회, 등록, 삭제
+    - InterestedProjectService : 관심있는 리스트 조회, 등록, 삭제
 3. Repository : 데이터 저장소와 상호작용을 담당한다.
     - UserRepository : 프로필 이미지와 개인정보
     - UserLinkRepository : 링크
     - UserPushKeywordRepository : 알람 키워드
-    - InterestedProjectRepository : 관심있는 스터디/프로젝트
+    - InterestedProjectRepository : 관심있는 리스트
 
 ### 데이터 모델
 ([ERD](https://www.erdcloud.com/d/yqbfZECmy5qipmPgj) 참고)
@@ -62,9 +63,9 @@
     - id : 사용자가 등록한 알람 키워드에 대한 고유 식별자(Long)
     - userId : 해당 알람 키워드를 등록한 사용자(User)
     - keyword : 키워드의 내용(String)
-3. InterestedProject : 사용자가 등록한 관심있는 스터디/프로젝트가 저장되는 데이터베이스
-    - userId : 관심 스터디/프로젝트를 등록한 사용자(User)
-    - teamId : 사용자가 등록한 관심있는 스터디/프로젝트(Team)
+3. InterestedProject : 사용자가 등록한 관심있는 리스트가 저장되는 데이터베이스
+    - userId : 관심 리스트를 등록한 사용자(User)
+    - teamId : 사용자가 등록한 관심있는 리스트(Team)
 
 ### 에러 처리 전략
 - -
