@@ -39,8 +39,10 @@
 모집 게시판
 - 유저는 모집게시글을 작성할 수 있다.
 - 모집게시글을 작성하면 유저가 작성한 값을 토대로 게시글이 작성된다. 이때 상태는 "모집중"으로 자동으로 설정된다.
-- 모집 게시글을 클릭하면 해당 정보가 뜨다.
-- "지원하기"를 누르면 작성자가 작성한 질문글 목록이 뜰 것이다.
+- 작성자는 모집 기간, 지역, 운영 형태, 모집 인원과 역할을 설정할 수 있다.
+- 모집게시글이 작성되면 팀이 생성되고 작성자가 팀 리더로 설정된다.
+- 모집 게시글을 클릭하면 해당 정보가 조회된다.
+- "지원하기"를 누르면 작성자가 작성한 인터뷰 목록이 조회된다.
 - 지원자는 답변을 작성하고 제출한다. 제출하면 Applicant List에 저장된다.
 - 이 리스트의 size는 현재 모집게시글의 지원한 사람의 수가 된다.
 - 일정한 사람이 해당 게시글을 지원했다면 작성자는 모집자중 인원을 선택하여 팀을 구성할 수 있다. 
@@ -50,69 +52,124 @@
 - 만들어진 Team을 바탕으로 "공지사항" 게시판과 "자유게시판"이 만들어지고 TeamBoardList에 "모집게시판"이라는 이름의 게시판을 만들어 넣는다. 
 - 또한 모집게시판에 넣었던 정보를 게시글에 담아 "공지사항" 게시판 리스트에 저장한다. 그리고 썼던 모집게시판은 숨김처리 (상태가 모집완료인 게시판은 숨김처리)하면 될 것이다.
 
-#### 성능명세 
+#### 성능명세
 - 검색 빨리....????
 - 기타 등등 고려해봄직한 내용 
 
 ## 아키텍처 설계 
 ### 모듈 구성
-1. Controller : HTTP 요청을 처리한다. 
+팀게시판
+1. Controller : HTTP 요청을 처리한다.
+   -createBoard
+   -getBoards
+   -getBoard
+   -updateBoard
+   -deleteBoard
 2. Service : 비즈니스 로직 수행 
 3. Repository : 데이터 저장소와 상호작용을 담당한다.
 
+모집게시판
+1. Controller : HTTP 요청을 처리한다.
+   -createRecruitement
+   -getRecruitements
+   -getRecruitement
+   -updateRecruitement
+   -deleteRecruitment
+2. Service
+3. Repository
+
 ### 데이터 모델 
-([ERD](https://www.erdcloud.com/d/yqbfZECmy5qipmPgj) 참고할 것)
-1. messageIndex 
-    - id : 쪽지 탐색을 위한 자동 발급된 인덱스 고유값
-    - userId : 쪽지를 보내는 당사자
-    - opponentId : 쪽지를 수신하는 대상
-2. messagePiece 
-    - id : messageIndex의 값으로, 빠른 접근을 위한 구조 
-    - senderId : 메시지 발신한 사람을 확인하는 용도 
-    - messageTime : 쪽지가 발송된 시간으로, DB 저장과 함께 작성된다. 
-    - readTime : 상대쪽에서 API 요청을 받게 되었을 때, 성공적으로 전송될 시 읽은 것으로 취하기 위함인 데이터. NULL 허용한다. 
-    - content : 쪽지 내용 
+[ERD](https://www.erdcloud.com/d/yqbfZECmy5qipmPgj)
+[게시판 요약 ERD](https://www.erdcloud.com/d/XYjeCP5LJj7aXBbek)
+1. board
+    - id : 게시글 고유 id
+    - board_name : 게시판 제목
+    - user_id : 게시글 작성자 id
+    - team_id : 팀 id
+    - title : 게시글 제목
+    - content: 게시글 내용
+    - hit : 조회수
+    - thumbs_up : 좋아요 수
+    - createdAt : 생성일자
+    - updatedAt : 수정일
+    - tag : 태그(콤마(,)로 구분된 string으로 저장된다.)
 
-1. 모집 게시판
-- 모집 인원
-- 프로젝트(스터디) 기간
-- 지역
-- 활동방식
-- 소통방 링크
-- 제목
-- 내용
-- 태그
-- 인터뷰
-- 작성자(리더)
+2. board_file_list
+    - id : 파일 고유 id
+    - board_id : 게시판 id
+    - uri : 파일 경로
+    - type : 파일 타입
+    - original_name : 원본파일이름
+    - thumbnail_uri : 썸네일 경로
 
-2. 팀 게시판
-- 제목
-- 내용
-- 작성자
-- 태그
-- 답변
-- 
+3. recruite_board
+    - id : messageIndex의 값으로, 빠른 접근을 위한 구조
+    _ applicants : 지원자 리스트
 
-3. 답변
-- 내용
-- 작성자
+4. recruite_board_file_list
+    - id : 파일 고유 id
+    - board_id : 게시판 id
+    - uri : 파일 경로
+    - type : 파일 타입
+    - original_name : 원본파일이름
+    - thumbnail_uri : 썸네일 경로
+
+-------------------------------하위 인터뷰 항목은 테이블 구조에 대하여 논의가 많이 많이 빨리 빨리 필요함-------------------
+5. interview 
+    - id : 항목 id
+    - applicant_list : 지원자 list
+    - question : 항목명
+    - type : 항목 타입(객관식, 주관식, 선형배율, 다중선택 등)
+
+6. options
+    - id : 항목 id
+    - order : 옵션 번호
+    - option : 옵션 내용
+
+7. answer
+    - interview_id : 항목 id 
+    - answer : 응답 내용
+
 
 ### 에러 처리 전략 
 - 특정 상황이나 기능 상 발생 가능한 것들이 있다면 자유롭게 적어주세요~ 
 
 ## API 엔드포인트 설계 
-1. 게시글 생성 : `POST` /board/${boardId}?team=${teamId}
-2. 게시글 수정 : `PUT` /board/${boardId}?post=${postId}
-3. 게시글 리스트 반환 : GET /board/
-4. 게시글 반환 : GET /board/${boardId}/
-5. 게시글 삭제 : 
+모집게시글
+1. 게시글 생성 : `POST` /recruitment/
+2. 게시글 수정 : `PUT` /recruitment/${study_id}
+3. 게시글 리스트 반환 : 'GET' /recruitments?sort=latest&page=1&pagesize=9&due=1&region=김포&type=online&step=before&tag=java,spring,react
+4. 게시글 반환 : 'GET' /recruitment/${study_id}
+5. 게시글 삭제 : 'DELETE' /recruitment/${study_id}
+6. 담기 버튼 : 'POST' /recruitment/favorite/${study_id}
+
+인터뷰
+1. 인터뷰 저장 : 'POST' /study/interview/${board_id}
+2. 인터뷰 수정 : 'PUT' /study/interview/${interview_id}
+3. 인터뷰 리스트 반환 : 'GET' /study/interview/${interview_id}
+
+응답
+1. 응답 저장 : 'POST' /study/interview/answer/${interview_id}
+2. 응답 수정 : 'PUT' /study/interview/answer/${interview_id}
+3. 응답 리스트 반환 : 'GET' /board/interview/answer/${interview_id}
+
+팀 게시판
+1. 게시판 생성 : 'POST' /board/
+2. 게시판 수정 : 
+
+게시글
+1. 게시글 생성 : 'POST' /board/${team_id}
+2. 게시글 수정 : 'PUT' /board/${board_id}
+3. 게시글 리스트 반환 : 'GET' /boards?sort=latest&page=1&pagesize=9&category="제목내용"&keyword="키워드"
+4. 게시글 반환 : 'GET' /board/${board_id}
+5. 게시글 삭제 : 'DELETE' /board/${board_id}
+
 
 ## 다른 모듈과 상호작용 포인트
 ### 프로필 모듈 
-- 상대방 프로필 탐색 메소드 필요
-
+- 작성자 프로필 탐색 메소드 필요
 ### 팀 모듈 
-- 팀 참여자 ID 탐색 메소드 필요
+- 소속 팀 탐색 메소드 필요
 
 ### 알람 모듈
 - 알림 DB 쪽으로 쪽지 내용을 전달하기 위한 메소드 필요 
