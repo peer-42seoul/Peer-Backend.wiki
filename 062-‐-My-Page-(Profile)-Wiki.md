@@ -73,13 +73,13 @@
 ## API 엔드포인트 설계
 1. 개인정보 조회 : `GET` /info/{userId}
 2. 42 인증 : `GET` /info/{userId}/42
-3. 비밀번호 수정 : `POST` /info/{userId}/password
+3. 비밀번호 수정 : `PUT` /info/{userId}/password
 4. 프로필 조회 : `GET` /profile/{userId}
-5. 닉네임 수정 : `POST` /profile/{userId}/nickname
-6. 닉네임 중복확인 : `GET` /profile/{userId}/nickname/check
+5. 닉네임 수정 : `PUT` /profile/{userId}/nickname
+6. 닉네임 중복확인 : `GET` /profile/nickname/check
 7. 프로필 이미지 수정 : `GET` /profile/{userId}/image
-8. 자기소개 수정 : `POST` /profile/{userId}/intro
-9. 링크 수정 : `POST` /profile/{userId}/link
+8. 자기소개 수정 : `PUT` /profile/{userId}/intro
+9. 링크 수정 : `PUT` /profile/{userId}/link
 <!-- 10. 알람 설정 : `POST` /alarm/{userId}
 11. 알람 키워드 조회 : `GET` /alarm-keyword/{userId}
 12. 알람 키워드 등록 : `POST` /alarm-keyword/{userId}
