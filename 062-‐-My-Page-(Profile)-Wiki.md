@@ -75,11 +75,9 @@
 1. 개인정보 조회 : `GET` /info
 2. 42 인증 : `GET` /info/42
 3. 비밀번호 수정 : `PUT` /info/password
-4. 프로필 조회 : `GET` /profile/
-5. 닉네임 수정 : `PUT` /profile/nickname
-6. 닉네임 중복확인 : `GET` /profile/nickname/check
-7. 프로필 이미지 수정 : `GET` /profile/image
-8. 자기소개 수정 : `PUT` /profile/intro
+4. 프로필 조회 : `GET` /profile
+5. 프로필 수정 : `PUT` /profile/introduction/edit
+6. 닉네임 중복확인 : `POST` /profile/introduction/nickname/check
 9. 링크 수정 : `PUT` /profile/link
 <!-- 10. 알람 설정 : `POST` /alarm/{userId}
 11. 알람 키워드 조회 : `GET` /alarm-keyword/{userId}
