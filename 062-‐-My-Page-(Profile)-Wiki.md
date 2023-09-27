@@ -51,19 +51,38 @@
 
 ### 데이터 모델
 <!-- ([ERD](https://www.erdcloud.com/d/yqbfZECmy5qipmPgj) 참고) -->
-<!-- 1. UserLink : 사용자가 등록한 링크들이 저장되는 데이터베이스
+1. User : 사용자에 대한 정보가 저장되는 데이터베이스
+    - id : 사용자에 대한 고유 식별자(Long)
+    - password : 사용자가 등록한 비밀번호로, 암호화되어 저장(String)
+    - name : 사용자의 실명(String)
+    - email : 사용자의 E-mail(String)
+    - nickname : 사용자의 닉네임(String)
+    - isAlarm : 사용자가 설정한 알람(Alarm)
+    - address : 사용자가 설정한 지역(String)
+    - imageUrl : 사용자가 등록한 프로필 이미지
+    - certification : 사용자 본인 인증 여부 ? (boolean)
+    - association : 사용자의 소속(String)
+    - introducte : 사용자의 자기소개(String)
+    - peerLevel : 사용자의 피어 레벨(Long)
+    - representAchievement : 사용자의 대표업적 ? (String)
+    - userPushKeywords : 사용자가 등록한 알람 키워드(List-UserPushKeyword)
+    - PeerOperation : 42 서울에 대한 정보들(PeerOperation) 
+    - userAchievements : 사용자가 달성한 업적(List-UserAchievement)
+    - userLinks : 사용자가 등록한 소개 링크
+    - teamUsers : 사용자가 속한 팀(List-TeamUser)
+    - interestedProjects : 사용자가 등록한 관심 프로젝트/스터디 목록(List- InterestedProject)
+2. UserLink : 사용자가 등록한 링크들이 저장되는 데이터베이스
     - id : 사용자가 등록한 링크에 대한 고유 식별자(Long)
     - userId : 해당 링크를 등록한 사용자(User)
+    - link : 링크 주소(String)
     - linkName : 링크 이름(String)
-    - linkUrl : 링크 주소(String)
-    - linkFaviconPath : 링크 파비콘 경로(String)
-2. UserPushKeyword : 사용자가 등록한 알람 키워드들이 저장되는 데이터베이스
+3. UserPushKeyword : 사용자가 등록한 알람 키워드들이 저장되는 데이터베이스
     - id : 사용자가 등록한 알람 키워드에 대한 고유 식별자(Long)
     - userId : 해당 알람 키워드를 등록한 사용자(User)
     - keyword : 키워드의 내용(String)
-3. InterestedProject : 사용자가 등록한 관심있는 리스트가 저장되는 데이터베이스
+4. InterestedProject : 사용자가 등록한 관심있는 리스트가 저장되는 데이터베이스
     - userId : 관심 리스트를 등록한 사용자(User)
-    - teamId : 사용자가 등록한 관심있는 리스트(Team) -->
+    - teamId : 사용자가 등록한 관심있는 리스트(Team)
 
 ### 에러 처리 전략
 - -
