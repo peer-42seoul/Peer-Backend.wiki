@@ -4,6 +4,7 @@
 2. 아키텍처 설계
 3. API 엔드포인트 설계
 4. 다른 모듈과 상호작용 포인트
+5. 모델 수정 사항
 
 ## 비즈니스 요구사항
 ### 목적 
@@ -106,3 +107,10 @@
 
 ## 다른 모듈과 상호작용 포인트
 - - 
+
+## 모델 수정사항
+1. User
+- String userId 삭제 : 로그인 시 사용할 아이디는 email로 대체]
+- String phone 삭제
+- List<UserPushKeyword> userPushKeywords 삭제 : String keywordAlarm으로 대체 
+- List<InterestedProject> InterestedProjects 삭제 : List<RecruitFavorite> RecruitFavorites 로 대체
