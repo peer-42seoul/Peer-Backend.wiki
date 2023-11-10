@@ -1,10 +1,13 @@
 <img width="802" alt="스크린샷 2023-11-10 오후 4 48 58" src="https://github.com/peer-42seoul/Peer-Backend/assets/102403228/1aff82dd-0b4b-457b-aa5b-38d48d1e215d">
+
 ### SSH/SSL로 들어간다.
 
 <img width="804" alt="스크린샷 2023-11-10 오후 4 49 07" src="https://github.com/peer-42seoul/Peer-Backend/assets/102403228/610fc15a-e492-46c2-9605-b207e734eb1c">
+
 1. SSH configuration: 옆 ... 을 누른다.
 
 <img width="1800" alt="스크린샷 2023-11-10 오후 4 49 15" src="https://github.com/peer-42seoul/Peer-Backend/assets/102403228/184fb7f8-2b98-4af3-b51c-82415bde07b3">
+
 Host: 133.186.247.26
 Port:
 22
