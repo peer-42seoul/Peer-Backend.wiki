@@ -84,20 +84,21 @@
 
 ## API 엔드포인트 설계
 * HTTP 헤더에 JWT 토큰을 추가해서 전달해 주셔야합니다. 해당 토큰을 이용해서 사용자를 찾아 CRUD를 진행합니다.
-1. 개인정보 조회 : `GET` /api/v1/info
-2. 비밀번호 수정 : `PUT` /api/v1/info/password
-3. 프로필 조회 : `GET` /api/v1/profile
-4. 프로필 수정 : `PUT` /api/v1/profile/introduction/edit
+(JWT 토큰을 사용하는 API는 JWT 표시, 사용하지 않는 API는 표시 안함)
+1. 개인정보 조회 : `GET` /api/v1/info (JWT)
+2. 비밀번호 수정 : `PUT` /api/v1/info/password (JWT)
+3. 프로필 조회 : `GET` /api/v1/profile (JWT)
+4. 프로필 수정 : `PUT` /api/v1/profile/introduction/edit (JWT)
 5. 상대방 프로필 조회 : `GET` /api/v1/profile/other/?userId=?infoList=
-6. 링크 수정 : `PUT` /api/v1/profile/link
-7. 알람 키워드 조회 : `GET` /alarm
-8. 알람 키워드 등록 : `POST` /alarm/add
-9. 알람 키워드 삭제 : `DELETE` /alarm/delete?keyword=
-10. 알람 키워드 전체 삭제 : `DELETE` /alarm/delete/all
-11. 관심 리스트 조회 : `GET` /api/v1/recruit/favorite?type=&page&pagesize=
-12. 관심 리스트 전체 삭제 : `DELETE` /api/v1/recruit/favorite?type=
+6. 링크 수정 : `PUT` /api/v1/profile/link (JWT)
+7. 알람 키워드 조회 : `GET` /alarm (JWT)
+8. 알람 키워드 등록 : `POST` /alarm/add (JWT)
+9. 알람 키워드 삭제 : `DELETE` /alarm/delete?keyword= (JWT)
+10. 알람 키워드 전체 삭제 : `DELETE` /alarm/delete/all (JWT)
+11. 관심 리스트 조회 : `GET` /api/v1/recruit/favorite?type=&page&pagesize= (JWT)
+12. 관심 리스트 전체 삭제 : `DELETE` /api/v1/recruit/favorite?type= (JWT)
 
 ## 다른 모듈과 상호작용 포인트
-- - 
+- 관심 리스트 조회는 recruit 모듈과 관련있습니다.
 
 ## 모델 수정사항
