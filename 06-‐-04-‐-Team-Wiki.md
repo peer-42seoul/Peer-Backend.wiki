@@ -1,6 +1,6 @@
 # 기능 정의서
 
-[[팀모듈 기능정의서](https://www.notion.so/3289c49d867a4b2386355ae8c271daf0?pvs=21)](https://www.notion.so/3289c49d867a4b2386355ae8c271daf0?pvs=21)
+[팀모듈 기능정의서](https://www.notion.so/3289c49d867a4b2386355ae8c271daf0?pvs=21)
 
 # 모듈 설계서
 
@@ -90,7 +90,7 @@
 
 ### 데이터 모델
 
-([[ERD](https://www.erdcloud.com/d/yqbfZECmy5qipmPgj)](https://www.erdcloud.com/d/yqbfZECmy5qipmPgj) 참고할 것)
+[ERD](https://www.erdcloud.com/d/yqbfZECmy5qipmPgj) (참고할 것)
 
 ### 에러 처리 전략
 
@@ -98,13 +98,8 @@
 
 ## API 엔드포인트 설계
 
-### 팀 선택 페이지
-
-1. 내가 소속한 팀 리스트(표시되어야 하는 정보를 담은)를 반환
-
-### 팀 페이지
-
-1. 
+### 팀 관련 API
+[API 저장소](https://github.com/orgs/peer-42seoul/projects/35/views/1?filterQuery=team)
 
 ### 팀 설정 페이지
 
@@ -145,7 +140,12 @@
 ### 팀 페이지
 
 1. 팀에 소속된 유저는 팀 페이지에 들어올 수 있다.
-2. 
+2. 리더 DnD로 팀페이지를 변경할 수 있다.
+* 게시판
+* 공지 게시판
+* text 박스
+* image 박스
+* 
 
 ### 팀 설정페이지
 
