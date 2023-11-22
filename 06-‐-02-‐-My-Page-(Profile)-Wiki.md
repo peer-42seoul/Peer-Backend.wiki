@@ -69,8 +69,8 @@
     - teamUsers : 사용자가 속한 팀(List-TeamUser)
     - recruiteFavorites : 사용자가 등록한 관심 목록(List-RecruitFavorite)
     - socialLogins : 소셜 로그인(42/Google)에 관한 데이터(List-SocialLogin)
-    - indexList1 : 
-    - indexList2 : 
+    - indexList1 : 대화목록 - 먼저 대화를 한 경우(List-Message)
+    - indexList2 : 대화목록 - 대화를 받은 경우(List-Message)
     - recruitList : 사용자가 작성한 모집글(List-Recruit)
 2. UserLink : 사용자가 등록한 링크들이 저장되는 데이터베이스
     - id : 사용자가 등록한 링크에 대한 고유 식별자(Long)
@@ -97,7 +97,6 @@
 12. 관심 모집글 전체 삭제 : `DELETE` [/api/v1/recruit/favorite?type=](https://github.com/orgs/peer-42seoul/projects/35?pane=issue&itemId=40550834) (JWT)
 
 ## 다른 모듈과 상호작용 포인트
-- 개인정보 조회시, SocialLogin 모듈과 조금 관련있습니다.
 - 프로필 변경시, 사용되는 프로필 이미지 변경은 NHN의 object storage와 연결되어 있는 ObjectStorage 모듈과 관련있습니다.
 - 관심 리스트 조회는 recruit 모듈과 관련있습니다.
 
