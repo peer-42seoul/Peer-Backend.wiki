@@ -102,7 +102,8 @@
 
 ## 로직 특이 사항
 1. PersonalService
-    - 특이 사항 없음
+    - 42 인증을 진행한 사용자라면, `getAuthenticationFt`를 통해 인트라 아이디를 전달해 줍니다.
+    - Google 인증을 진행한 사용자라면, `getAuthenticationGoogle`를 통해 gmail을 전달해 줍니다.
 2. ProfileService
     - editLinks
         - 사용자가 가지고 있던 링크를 모두 지우고 프론트에서 요청한 링크로 덮어쓰기합니다.
