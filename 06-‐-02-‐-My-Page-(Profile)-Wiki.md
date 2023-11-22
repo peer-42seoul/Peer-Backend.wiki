@@ -84,17 +84,17 @@
 * HTTP 헤더에 JWT 토큰을 추가해서 전달해 주셔야합니다. 해당 토큰을 이용해서 사용자를 찾아 CRUD를 진행합니다.
 (JWT 토큰을 사용하는 API는 JWT 표시, 사용하지 않는 API는 표시 안함)
 1. 개인정보 조회 : `GET` [/api/v1/info](https://github.com/orgs/peer-42seoul/projects/35?pane=issue&itemId=39478257) (JWT)
-2. 비밀번호 수정 : `PUT` [/api/v1/info/password](https://github.com/orgs/peer-42seoul/projects/35/views/1?filterQuery=assignee%3Ajuhyeonlee134&pane=issue&itemId=39478461) (JWT) 
-3. 프로필 조회 : `GET` [/api/v1/profile](https://github.com/orgs/peer-42seoul/projects/35/views/1?filterQuery=assignee%3Ajuhyeonlee134&pane=issue&itemId=39699848) (JWT)
-4. 프로필 수정 : `PUT` [/api/v1/profile/introduction/edit](https://github.com/orgs/peer-42seoul/projects/35/views/1?filterQuery=assignee%3Ajuhyeonlee134&pane=issue&itemId=39909852)(JWT)
-5. 상대방 프로필 조회 : `GET` [/api/v1/profile/other/?userId=?infoList=](https://github.com/orgs/peer-42seoul/projects/35/views/1?filterQuery=assignee%3Ajuhyeonlee134&pane=issue&itemId=38494486)
-6. 링크 수정 : `PUT` [/api/v1/profile/link](https://github.com/orgs/peer-42seoul/projects/35/views/1?filterQuery=assignee%3Ajuhyeonlee134&pane=issue&itemId=39700780) (JWT)
-7. 알람 키워드 조회 : `GET` [/api/v1/alarm](https://github.com/orgs/peer-42seoul/projects/35/views/1?filterQuery=assignee%3Ajuhyeonlee134&pane=issue&itemId=41193019) (JWT)
-8. 알람 키워드 등록 : `POST` [/api/v1/alarm/add](https://github.com/orgs/peer-42seoul/projects/35/views/1?filterQuery=assignee%3Ajuhyeonlee134&pane=issue&itemId=41192985) (JWT)
-9. 알람 키워드 삭제 : `DELETE` [/api/v1/alarm/delete?keyword=](https://github.com/orgs/peer-42seoul/projects/35/views/1?filterQuery=assignee%3Ajuhyeonlee134&pane=issue&itemId=41192994) (JWT)
-10. 알람 키워드 전체 삭제 : `DELETE` [/api/v1/alarm/delete/all](https://github.com/orgs/peer-42seoul/projects/35/views/1?filterQuery=assignee%3Ajuhyeonlee134&pane=issue&itemId=41193007) (JWT)
-11. 관심 리스트 조회 : `GET` [/api/v1/recruit/favorite?type=&page&pagesize=](https://github.com/orgs/peer-42seoul/projects/35/views/1?filterQuery=assignee%3Ajuhyeonlee134&pane=issue&itemId=40550970) (JWT)
-12. 관심 리스트 전체 삭제 : `DELETE` [/api/v1/recruit/favorite?type=](https://github.com/orgs/peer-42seoul/projects/35/views/1?filterQuery=assignee%3Ajuhyeonlee134&pane=issue&itemId=40550834) (JWT)
+2. 비밀번호 수정 : `PUT` [/api/v1/info/password](https://github.com/orgs/peer-42seoul/projects/35?pane=issue&itemId=39478461) (JWT) 
+3. 프로필 조회 : `GET` [/api/v1/profile](https://github.com/orgs/peer-42seoul/projects/35?pane=issue&itemId=39699848) (JWT)
+4. 프로필 수정 : `PUT` [/api/v1/profile/introduction/edit](https://github.com/orgs/peer-42seoul/projects/35?pane=issue&itemId=39909852)(JWT)
+5. 상대방 프로필 조회 : `GET` [/api/v1/profile/other/?userId=?infoList=](https://github.com/orgs/peer-42seoul/projects/35?pane=issue&itemId=38494486)
+6. 링크 수정 : `PUT` [/api/v1/profile/link](https://github.com/orgs/peer-42seoul/projects/35?pane=issue&itemId=39700780) (JWT)
+7. 알람 키워드 조회 : `GET` [/api/v1/alarm](https://github.com/orgs/peer-42seoul/projects/35?pane=issue&itemId=41193019) (JWT)
+8. 알람 키워드 등록 : `POST` [/api/v1/alarm/add](https://github.com/orgs/peer-42seoul/projects/35?pane=issue&itemId=41192985) (JWT)
+9. 알람 키워드 삭제 : `DELETE` [/api/v1/alarm/delete?keyword=](https://github.com/orgs/peer-42seoul/projects/35?pane=issue&itemId=41192994) (JWT)
+10. 알람 키워드 전체 삭제 : `DELETE` [/api/v1/alarm/delete/all](https://github.com/orgs/peer-42seoul/projects/35?pane=issue&itemId=41193007) (JWT)
+11. 관심 리스트 조회 : `GET` [/api/v1/recruit/favorite?type=&page&pagesize=](https://github.com/orgs/peer-42seoul/projects/35?pane=issue&itemId=40550970) (JWT)
+12. 관심 리스트 전체 삭제 : `DELETE` [/api/v1/recruit/favorite?type=](https://github.com/orgs/peer-42seoul/projects/35?pane=issue&itemId=40550834) (JWT)
 
 ## 다른 모듈과 상호작용 포인트
 - 관심 리스트 조회는 recruit 모듈과 관련있습니다.
