@@ -93,8 +93,8 @@
 8. 알람 키워드 등록 : `POST` [/api/v1/alarm/add](https://github.com/orgs/peer-42seoul/projects/35?pane=issue&itemId=41192985) (JWT)
 9. 알람 키워드 삭제 : `DELETE` [/api/v1/alarm/delete?keyword=](https://github.com/orgs/peer-42seoul/projects/35?pane=issue&itemId=41192994) (JWT)
 10. 알람 키워드 전체 삭제 : `DELETE` [/api/v1/alarm/delete/all](https://github.com/orgs/peer-42seoul/projects/35?pane=issue&itemId=41193007) (JWT)
-11. 관심 리스트 조회 : `GET` [/api/v1/recruit/favorite?type=&page&pagesize=](https://github.com/orgs/peer-42seoul/projects/35?pane=issue&itemId=40550970) (JWT)
-12. 관심 리스트 전체 삭제 : `DELETE` [/api/v1/recruit/favorite?type=](https://github.com/orgs/peer-42seoul/projects/35?pane=issue&itemId=40550834) (JWT)
+11. 관심 모집글 조회 : `GET` [/api/v1/recruit/favorite?type=&page&pagesize=](https://github.com/orgs/peer-42seoul/projects/35?pane=issue&itemId=40550970) (JWT)
+12. 관심 모집글 전체 삭제 : `DELETE` [/api/v1/recruit/favorite?type=](https://github.com/orgs/peer-42seoul/projects/35?pane=issue&itemId=40550834) (JWT)
 
 ## 다른 모듈과 상호작용 포인트
 - 관심 리스트 조회는 recruit 모듈과 관련있습니다.
@@ -103,6 +103,9 @@
 ## 로직 특이 사항
 - 링크 수정시, 사용자가 가지고 있던 링크를 모두 지우고 프론트에서 요청한 링크로 덮어쓰기합니다.
 - 상대방 프로필 조회시, 우선적으로 요청할 수 있는 정보는 닉네임(`nickname`)과 프로필 이미지(`profileImageUrl`)로 한정했습니다. 때문에, 그외의 요청이 들어오면 예외처리됩니다.
+- 프로필 정보 수정시, 프로필 이미지를 MultipartFile로 가져와야 하기 때문에, 프론트에서 form-data 형식으로 전송합니다. form-data는 boolean 값이 String으로 들어오기 때문에,  원래 boolean이었던 imageChange를 String으로 받아 처리하도록 했습니다.
+- 알람 키워드는 리스트 형태가 아니라 구분문자(^&%)를 기준으로 하나의 문자열로 생성해 저장합니다.(가령, JS와 Java를 저장한다면 "JS^&%Java"가 됩니다.)
+- 관심 모집글은 메인 페이지에 표시되는 관심 모집글과 동일하게 작동해야하기 때문에, 프론트에 전송하는 관심 모집글 컨텐츠 자체는 메인 페이지의 관심 모집글과 동일합니다.
 
 ## 아직 진행되지 않는 사항
 - 알람(알람 키워드가 아닌)은 프론트 엔드의 PWA와 연관있어 보류 했습니다.
