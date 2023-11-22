@@ -31,7 +31,7 @@
 
 ## 아키텍처 설계
 ### 모듈 구성
-1. Controller : HTTP 요청을 처리한다.
+1. Controller : HTTP 요청을 처리 + 데이터 전처리
     - PersonalInfoController : 개인정보(비밀번호) 처리
     - ProfileController : 프로필 정보(프로필 이미지, 닉네임, 자기소개, 링크) 처리
     - KeywordAlarmController : 알람 키워드
