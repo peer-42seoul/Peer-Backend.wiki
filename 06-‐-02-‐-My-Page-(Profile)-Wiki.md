@@ -68,7 +68,7 @@
     - userLinks : 사용자가 등록한 소개 링크(List-UserLink)
     - teamUsers : 사용자가 속한 팀(List-TeamUser)
     - recruiteFavorites : 사용자가 등록한 관심 목록(List-RecruitFavorite)
-    - socialLogins : 
+    - socialLogins : 소셜 로그인(42/Google)에 관한 데이터(List-SocialLogin)
     - indexList1 : 
     - indexList2 : 
     - recruitList : 사용자가 작성한 모집글(List-Recruit)
