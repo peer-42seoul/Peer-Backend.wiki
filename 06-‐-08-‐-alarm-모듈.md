@@ -38,12 +38,33 @@
 ## 아키텍처 설계 
 ### 모듈 구성
 #### 클라이언트 
+- app.js
+- manifest
+- HTTPS 환경
 
 #### NGINX 
+- HTTPS 환경 : PWA 표준을 지키기위한 HTTPS 표준 보안 키 발급 및 적용
+  - 프론트 엔드 
+  - 백 엔드(주 서버) 
+  - (예정) 백 엔드(부 서버)
+- PWA proxy 설정 : client에서 PWA 구독과 함께, 앱 알림, 구독하여 백그라운드 동기화가 있을시 동작 할 수 있도록 설정한다. 
+- 주-부 서버 proxy 설정 : 백엔드 서버 간의 통신을 위한 설정 
 
 #### 주 서버(Spring Boot)
+- Socket Gateway : 사용자 온라인 여부를 추적하기 위한 소켓을 활용한 헬스 체크 
+- Socket Service 
+- Alarm Controller
+- Alarm Control Service
+- Alarm CRUD Service
 
 #### 부 서버(NestJS)
+- Alarm Controller 
+- Alarm Service
+
+#### 데이터 베이스
+- Alarm-List Table
+- Alarm-Deleted-All Table
+- Alarm-subscription Table
 
 ### 데이터 모델 
 ([ERD](https://www.erdcloud.com/d/yqbfZECmy5qipmPgj) 참고할 것)
