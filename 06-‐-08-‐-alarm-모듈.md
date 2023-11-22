@@ -63,21 +63,45 @@
 
 #### 데이터 베이스
 - Alarm-List Table : 실제 작성된 알람 데이터
-- Alarm-Deleted-All Table : 알람 중 `전체 공지사항`인 알람에서, 삭제를 요청받은 경우 관리를 위해 기록하는 용도, 특정 알람이 전체 공지사항일 때, 해당 테이블에 삭제를 요청한 사람의 데이터 수가 가득 차면, 그때 
-- Alarm-subscription Table
+- Alarm-Deleted-All Table : 알람 중 `전체 공지사항`인 알람에서, 삭제를 요청받은 경우 관리를 위해 기록하는 용도, 특정 알람이 전체 공지사항일 때, 해당 테이블에 삭제를 요청한 사람의 데이터 수가 가득 차면, 그때 해당 공지사항 메시지가 삭제 된다. 
+- Alarm-subscription Table : PWA 구독시 발생하는 키와 내용을 담는 테이블
 
 ### 데이터 모델 
-([ERD](https://www.erdcloud.com/d/yqbfZECmy5qipmPgj) 참고할 것)
-1. messageIndex 
-    - id : 쪽지 탐색을 위한 자동 발급된 인덱스 고유값
-    - userId : 쪽지를 보내는 당사자
-    - opponentId : 쪽지를 수신하는 대상
-2. messagePiece 
-    - id : messageIndex의 값으로, 빠른 접근을 위한 구조 
-    - senderId : 메시지 발신한 사람을 확인하는 용도 
-    - messageTime : 쪽지가 발송된 시간으로, DB 저장과 함께 작성된다. 
-    - readTime : 상대쪽에서 API 요청을 받게 되었을 때, 성공적으로 전송될 시 읽은 것으로 취하기 위함인 데이터. NULL 허용한다. 
-    - content : 쪽지 내용 
+0. push server DTO : 푸시 서버에 보내야 할 것들
+  - title : 알람 제목 
+  - body : 알람 본문
+  - icon : 알람 표시용 아이콘의 URL
+  - badge : 알림 배지에 사용될 작은 아이콘 URL
+  - data : 추가 데이터를 포함할 수있는 객체(URL, 알림 관련 기타 정보 등) 
+  - dir : 텍스트 방향 지정 
+  - lang : 알림 언어 
+  - tag : tag 알림 그룹화용 식별자
+  - vibrate : 진동 패턴 정의 숫자 배열
+
+1. AlarmList 
+  - id : LONG, 알림 이벤트에 대한 고유 키
+  - title : String, 메시지 제목 
+  - message : String, 메시지 본문
+  - targetType : Enum, 메시지 종류(전체, 일정 부분)
+  - target : List<Long>, userId 리스트, 대상목록을 가리키며, 전체 메시지인 경우 null 이 된다. 
+  - linkData : String, 리다이렉션을 위한 URL 데이터
+  - sended : Enum, PWA로 보내졌는지 여부 확인용
+  - priority : Enum, 우선순위를 통해 스케쥴링, 강제우선, 당장 보내야 하는 것을 구분하는 용도 
+      - immediate
+      -
+  - messageTypeㅌ
+  - createdAt(BaseEntity)
+  - updatedAt(BaseEntity)
+
+2. AlarmDeletedAll
+  - id : AlarmId + UserId 
+  - alarmId 
+
+3. AlarmSubscription
+  - id
+  - userId
+  - subscriptionKey
+  - createdAt(BaseEntity)
 
 ### 에러 처리 전략 
 - 특정 상황이나 기능 상 발생 가능한 것들이 있다면 자유롭게 적어주세요~ 
