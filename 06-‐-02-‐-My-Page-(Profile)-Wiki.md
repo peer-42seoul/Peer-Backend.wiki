@@ -83,7 +83,7 @@
 ## API 엔드포인트 설계
 * HTTP 헤더에 JWT 토큰을 추가해서 전달해 주셔야합니다. 해당 토큰을 이용해서 사용자를 찾아 CRUD를 진행합니다.
 (JWT 토큰을 사용하는 API는 JWT 표시, 사용하지 않는 API는 표시 안함)
-1. 개인정보 조회 : `GET` [/api/v1/info](https://github.com/orgs/peer-42seoul/projects/35/views/1filterQuery=assignee%3Ajuhyeonlee134&pane=issue&itemId=39478257) (JWT)
+1. 개인정보 조회 : `GET` [/api/v1/info](https://github.com/orgs/peer-42seoul/projects/35?pane=issue&itemId=39478257) (JWT)
 2. 비밀번호 수정 : `PUT` [/api/v1/info/password](https://github.com/orgs/peer-42seoul/projects/35/views/1?filterQuery=assignee%3Ajuhyeonlee134&pane=issue&itemId=39478461) (JWT) 
 3. 프로필 조회 : `GET` [/api/v1/profile](https://github.com/orgs/peer-42seoul/projects/35/views/1?filterQuery=assignee%3Ajuhyeonlee134&pane=issue&itemId=39699848) (JWT)
 4. 프로필 수정 : `PUT` [/api/v1/profile/introduction/edit](https://github.com/orgs/peer-42seoul/projects/35/views/1?filterQuery=assignee%3Ajuhyeonlee134&pane=issue&itemId=39909852)(JWT)
