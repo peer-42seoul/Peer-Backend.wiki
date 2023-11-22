@@ -44,26 +44,26 @@
 
 #### NGINX 
 - HTTPS 환경 : PWA 표준을 지키기위한 HTTPS 표준 보안 키 발급 및 적용
-  - 프론트 엔드 
-  - 백 엔드(주 서버) 
-  - (예정) 백 엔드(부 서버)
-- PWA proxy 설정 : client에서 PWA 구독과 함께, 앱 알림, 구독하여 백그라운드 동기화가 있을시 동작 할 수 있도록 설정한다. 
-- 주-부 서버 proxy 설정 : 백엔드 서버 간의 통신을 위한 설정 
+  - 프론트 엔드 : 구성 완료
+  - 백 엔드(주 서버) : 구성 완료
+  - (예정) 백 엔드(부 서버) : CICD 이후 구성 예정
+- PWA proxy 설정 : client에서 PWA 구독과 함께, 앱 알림, 구독하여 백그라운드 동기화가 있을시 동작 할 수 있도록 설정한다. 구성 예정
+- 주-부 서버 proxy 설정 : 백엔드 서버 간의 통신을 위한 설정 구성 예정
 
 #### 주 서버(Spring Boot)
-- Socket Gateway : 사용자 온라인 여부를 추적하기 위한 소켓을 활용한 헬스 체크 
-- Socket Service 
-- Alarm Controller
-- Alarm Control Service
-- Alarm CRUD Service
+- Socket Gateway : 사용자 온라인 여부를 추적하기 위한 소켓을 활용한 헬스 체크용도
+- Socket Service : 사용자 온라인 여부를 의존성 주입을 통해 사용할 수 있다.
+- Alarm Controller : 알람의 API 를 맵핑한 컨트롤러
+- Alarm Control Service : 알람의 제어, 부 서버와의 통신 등을 담당한다.
+- Alarm CRUD Service : 알람의 작성, 데이터베이스와 관련된 작업들을 담당한다. 
 
 #### 부 서버(NestJS)
-- Alarm Controller 
-- Alarm Service
+- Alarm Controller : PWA 관련된 기능과, 주서버에서 전달하는 통신을 수신하는 역할을 한다. 
+- Alarm Service : DB 읽기 접근을 하고, PWA 앱 푸시 기능을 담당한다. 
 
 #### 데이터 베이스
-- Alarm-List Table
-- Alarm-Deleted-All Table
+- Alarm-List Table : 실제 작성된 알람 데이터
+- Alarm-Deleted-All Table : 알람 중 `전체 공지사항`인 알람에서, 삭제를 요청받은 경우 관리를 위해 기록하는 용도, 특정 알람이 전체 공지사항일 때, 해당 테이블에 삭제를 요청한 사람의 데이터 수가 가득 차면, 그때 
 - Alarm-subscription Table
 
 ### 데이터 모델 
