@@ -71,7 +71,7 @@
     - socialLogins : 
     - indexList1 : 
     - indexList2 : 
-    - recruitList : 
+    - recruitList : 사용자가 작성한 모집글(List-Recruit)
 2. UserLink : 사용자가 등록한 링크들이 저장되는 데이터베이스
     - id : 사용자가 등록한 링크에 대한 고유 식별자(Long)
     - userId : 해당 링크를 등록한 사용자(User)
