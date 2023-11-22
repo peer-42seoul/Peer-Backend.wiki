@@ -87,38 +87,62 @@
   - linkData : String, 리다이렉션을 위한 URL 데이터
   - sended : Enum, PWA로 보내졌는지 여부 확인용
   - priority : Enum, 우선순위를 통해 스케쥴링, 강제우선, 당장 보내야 하는 것을 구분하는 용도 
-      - immediate
-      -
-  - messageTypeㅌ
+      - immediate : 사용자의 동의여부에 근거하여 메시지를 `즉시` 전달한다. 
+      - scheduled : 사용자의 동의여부에 근거하여 메시지를 `일정하게` 전달한다.
+      - force : 사용자의 동의여부에 근거하지 않고 메시지를 `즉시` 전달한다. 
+  - messageType : String 알림의 Tag 기능을 할 예정 
+  - scheduledTime : 예상되는 전달 시간, 입력시 한국 기준으로 넣고 내부 동작은 UTC 기준으로 진행되어야 한다. 
+  - totalCount : Long, 알람을 보내야할 전체 인원수를 지정한다. 
+  - deleteCounter : Long, 전체 또는 1명 초과의 알람의 경우 삭제 요청이 올 경우, 여기에 카운팅 된다.  
   - createdAt(BaseEntity)
   - updatedAt(BaseEntity)
 
 2. AlarmDeletedAll
-  - id : AlarmId + UserId 
-  - alarmId 
+  - id : AlarmId + UserId : 복합키로 생성하는 ID, 삭제 요청이 왔을 경우 기록하는데 사용한다. 
+  - alarmId : 연결되는 알람과 연결시킴
 
 3. AlarmSubscription
-  - id
-  - userId
-  - subscriptionKey
-  - createdAt(BaseEntity)
+  - id : 고유키
+  - userId : 사용자 계정
+  - subscriptionKey : 구독하는데 사용되는 고유 키
+  - createdAt(BaseEntity) : 생성날짜만 등록 
+
+### 알림 대상 목록 
+
+
+### 사용 시나리오 정리
+#### 기본 알림 프로세스 : PWA 구독이 필요없는 상황 
+1. 유저가 회원가입을 통해 계정 생성이 이루어진다. 
+2. 유저에게서 알림에 해당하는 이벤트가 발생한다. 
+3. 해당 이벤트를 담당하는 모듈에서 DI 되어 있는 알람모듈에서 알람을 작성한다. 
+4. 유저가 온라인 상태를 확인하면 PWA 로 전달하지 않으며, 알림 메시지 DB에 저장만 이루어진다. (이때 scheduled, force는 무조건 PWA로 진행된다)
+5. 유저가 알람을 요청하는 API를 호출하게 되는 경우, 해당 요청에 해당하는 메시지를 전달한다. 
+6. 유저에게 메시지가 전달되면 sended 에 true로 바뀌며 메시지가 update 된다. 
+
+#### 알림 삭제 프로세스(전체삭제) : 받은 알람 리스트에 대한 삭제
+1. 알람 리스트에서 삭제가 발생한다.
+2. 전체 삭제 API가 호출되면서 DB를 비운다. 
+3. 성공 했음을 전달하고 마무리 시킨다. 
+
+#### 알림 삭제 프로세스(일부) 
+1. 알람 리스트에서 삭제가 발생한다. 
+2. 삭제하는 대상에 대해 파악을 하고(id) 해당 삭제를 진행한다. 
+3. 성공 했음을 전달하고, 새로운 리스트를 갱신하여 전달한다.(이때 프론트엔드는 의도적으로 로딩시간을 추가한다) 
+
+#### 전체, 또는 1명이 아닌 부분 알람인 경우의 삭제에서 로직 
+1. 요청이 들어온 삭제의 이벤트가 하나의 유저를 위한게 아닌것이 검증되면 
+2. 전체 알람인 경우에 AlarmDeletedAll 테이블에 해당 내용을 기록한다. 
+3. 일부 알람인 경우에는 AlarmDeletedAll 테이블에 해당 내용을 기록하지는 않는다. 대신 List<target> 에서 해당하는 userId를 삭제한다. 
+4. deleteCounter를 증가 시킨다. 
+5. 이때 deleteCounter == totalCount 인 경우 해당 알람을 삭제하고, 전체 알람시 AlarmDeletedAll 테이블의 대상이 있다면 이 역시 삭제한다. 
+
+#### PWA 알림 프로세스 
+
+#### 특수 케이스 관련 내용 
 
 ### 에러 처리 전략 
-- 특정 상황이나 기능 상 발생 가능한 것들이 있다면 자유롭게 적어주세요~ 
+
 
 ## API 엔드포인트 설계 
-1. 쪽지 보내기 : `POST` /profile/message/new-message
-2. 쪽지 수신하기 : `GET` /profile/message?target=${userId}
-3. 쪽지 목록 리스트 제공 : GET /profile/message?target=${userId}
-4. 쪽지 다중 보내기 
-5. 쪽지 PWA 수신 
+1. 
 
-## 다른 모듈과 상호작용 포인트
-### 프로필 모듈 
-- 상대방 프로필 탐색 메소드 필요
-
-### 팀 모듈 
-- 팀 참여자 ID 탐색 메소드 필요
-
-### 알람 모듈
-- 알림 DB 쪽으로 쪽지 내용을 전달하기 위한 메소드 필요 
