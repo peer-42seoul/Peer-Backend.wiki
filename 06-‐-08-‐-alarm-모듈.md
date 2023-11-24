@@ -170,3 +170,24 @@
 ## API 엔드포인트 설계 
 1. 
 
+## Web Push 를 위한 서비스 고민 
+웹 푸시 알림을 위한 각 서비스의 특징과 비용을 다음과 같이 정리할 수 있습니다:
+
+### Firebase Cloud Messaging (FCM)
+- **특징**: Android, iOS, 웹 기기를 통해 푸시 알림을 보내는 기능을 제공합니다. 크로스 플랫폼 솔루션으로, 다양한 운영 체제와 장치를 지원합니다 ([출처](https://blog.back4app.com/firebase-cloud-messaging/)).
+- **비용**: Firebase Cloud Messaging은 완전히 무료로 사용할 수 있습니다 ([출처](https://blog.back4app.com/firebase-cloud-messaging/)).
+
+### OneSignal
+- **Free Plan**: 제한된 개인화, 무제한 API 전송, 지능적인 배송, A/B 테스팅, GDPR 준수 기능 제공 ([출처](https://onesignal.com/pricing)).
+- **Growth Plan ($9/월 시작)**: 표준 개인화, 고급 인앱 메시징, 메시지 제한, 확인된 배송 등을 추가로 제공 ([출처](https://onesignal.com/pricing)).
+- **Professional Plan ($99/월 시작)**: 고급 개인화, 저니 접근, CSV 내보내기, 사용자 정의 결과 추적 등을 추가로 제공 ([출처](https://onesignal.com/pricing)).
+- **Enterprise Plan**: 맞춤 계약 및 추가 기능, 볼륨 기반 할인 제공. 고급 개인화, 사용자 정의 계약, 온보딩 및 지원, 고급 사용자 권한 등을 포함 ([출처](https://onesignal.com/pricing)).
+
+### Amazon Simple Notification Service (SNS)
+- **특징**: 미리 정해진 최소 약정이나 장기 계약 없이 사용한 만큼만 비용을 지불합니다 ([출처](https://aws.amazon.com/ko/sns/pricing/)).
+- **Standard topics**: 월간 API 요청 수와 다양한 엔드포인트로의 배송 수에 기반한 요금제 ([출처](https://aws.amazon.com/ko/sns/pricing/)).
+- **FIFO topics**: 발행된 메시지 수, 구독된 메시지 수, 각각의 페이로드 데이터 양을 기반으로 한 요금제 ([출처](https://aws.amazon.com/ko/sns/pricing/)).
+- **메시지 필터링**: 속성 기반 메시지 필터링은 무료이며, 페이로드 기반 필터링은 전송된 페이로드 데이터 양에 따라 비용이 부과됩니다 ([출처](https://aws.amazon.com/ko/sns/pricing/)).
+- **메시지 보관 및 재생**: 저장된 데이터 양과 저장 기간에 기반한 요금제 ([출처](https://aws.amazon.com/ko/sns/pricing/)).
+- **메시지 데이터 보호**: 검사된 페이로드 데이터 양과 생성된 감사 보고서 데이터 양에 따라 비용이 부과됩니다 ([출처](https://aws.amazon.com/ko/sns/pricing/)).
+- **전 세계 SMS**: 200개 이상의 국가에 SMS 메시징을 제공합니다. 전송 요금은 목적지 국가에 따라 다르며, 일부 국가에서는 전송을 위해 전용 발신자 ID를 구입해야 할 수도 있습니다 ([출처](https://aws.amazon.com/ko/sns/pricing/)).
