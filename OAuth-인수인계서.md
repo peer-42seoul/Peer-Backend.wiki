@@ -1,5 +1,5 @@
 # Outline
-해당 프로젝트에서 OAuth는 `spring-boot-starter-oauth2-client`를 이용해서 구현하고 있다.
+저희 서비스에서 OAuth는 `spring-boot-starter-oauth2-client`를 이용해서 구현하고 있다.
 
 Spring SecuritConfig에서 다음과 같이 설정을 하고 있다.
 
