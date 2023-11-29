@@ -13,11 +13,10 @@
 
 <img width="1800" alt="스크린샷 2023-11-10 오후 4 49 15" src="https://github.com/peer-42seoul/Peer-Backend/assets/102403228/184fb7f8-2b98-4af3-b51c-82415bde07b3">
 
-Host: 133.186.247.26
-Port:
-22
-Username: debian 
-Authentication type: Key pair 
+Host: 공개 IP<br>
+Port: 22<br>
+Username: debian<br>
+Authentication type: Key pair <br>
 Private key file: mysql.pem 키를 넣어준다
 ```
 chmod 0600 mysql.pem 
@@ -27,13 +26,11 @@ TEST CONNECTION 버튼을 눌러 연결확인
 
 <img width="371" alt="스크린샷 2023-11-10 오후 4 49 29" src="https://github.com/peer-42seoul/Peer-Backend/assets/102403228/54ed61d5-a696-45a9-9f99-648ebc2ff39b">
 
-성공하면 다시 General 간다.
-Host: mysql
-User: root
-Port: 3306
-Database: peer
-jdbc:mysql://mysql:3306/peer
-테스트 성공하면 등록완료!
+성공하면 다시 General 간다.<br>
+내부 DB 접속 계정 정보를 참고하여 다음을 채워준다.<br>
+Host, User, Port, Database
+
+테스트를 해보고 통과가 된다면 연결 완료이다. 
 
 # MongoDB 
 
