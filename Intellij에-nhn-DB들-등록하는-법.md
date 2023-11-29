@@ -1,3 +1,7 @@
+# 개요
+- 각 서버 인스턴스에 접속할 수 있는 pem key 가 반드시 준비 되어 있어야 한다. 
+- 기본 원리는 각 인스턴스의 공개 IP, ssh 키를 통한 접근, 각 DB 드라이버가 세팅 되어 있을 때 계정 정보를 통해 로그인 및 데이터를 불러올 수 있는 것이다. 
+
 # MySQL 등록 방법
 <img width="802" alt="스크린샷 2023-11-10 오후 4 48 58" src="https://github.com/peer-42seoul/Peer-Backend/assets/102403228/1aff82dd-0b4b-457b-aa5b-38d48d1e215d">
 
@@ -30,3 +34,7 @@ Port: 3306
 Database: peer
 jdbc:mysql://mysql:3306/peer
 테스트 성공하면 등록완료!
+
+# MongoDB 
+
+# Redis
