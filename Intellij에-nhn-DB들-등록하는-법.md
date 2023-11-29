@@ -1,3 +1,4 @@
+# MySQL 등록 방법
 <img width="802" alt="스크린샷 2023-11-10 오후 4 48 58" src="https://github.com/peer-42seoul/Peer-Backend/assets/102403228/1aff82dd-0b4b-457b-aa5b-38d48d1e215d">
 
 ### SSH/SSL로 들어간다.
