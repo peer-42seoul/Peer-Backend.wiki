@@ -9,7 +9,7 @@ ActionTypeEnum이란 클래스로 Enum 형태로 관리가 되고 ActionType 테
     - 테이블의 PK이며 ActionType들을 구별하기 위한 고유값
 - action_type_name
     - 액션 타입명(ex. 가입, 글쓰기, 팀 결성)
-- is_deleteable
+- is_deletable
     - 삭제 가능 여부, 후에 카테고리성으로 추가 되는 데이터들은 삭제가 가능하지만 추적 로직에 이용되는 데이터들은 삭제 불가
 ## Wallet
 - action_type_code
@@ -19,7 +19,7 @@ ActionTypeEnum이란 클래스로 Enum 형태로 관리가 되고 ActionType 테
 
 # seed data(2023.12.16 기준이며 추후 수정될 수 있습니다.)
 ## ActionType
-|code|action_type_name|is_deleable|
+|code|action_type_name|is_deletable|
 |---|---|---|
 |1|"가입"|FALSE|
 |2|"글쓰기"|FALSE|
