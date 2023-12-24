@@ -115,33 +115,32 @@ widget: {
   - 204 No Content, 저장을 비롯한 모든 행위가 성공적일 때, GET 요청을 제외하곤 해당 답변으로 성공적으로 저장(삭제, 갱신)이 됨을 알려준다. 
 
 ## API 엔드포인트 설계 
+자세한 내용은 [API 저장소](https://github.com/orgs/peer-42seoul/projects/35/views/1)를 참고할 것 
+### Test api
+1. DnD Create : `POST` - /api/v1/temp/dnd/create
+2. DnD Read : `GET` - /api/v1/temp/dnd/read
+3. DnD Update : `POST` - /api/v1/temp/dnd/update
+4. DnD Delete : `DELETE` - /api/v1/temp/dnd/delete
+
 ### 기본 api
-1. DnD Create 
-2. DnD Read
-3. DnD Update
-4. DnD Delete
+1. DnD Create : `POST` - /api/v1/dnd-main/create
+2. DnD Read : `GET` - /api/v1/dnd-main/read
+3. DnD Update : `POST` - /api/v1/dnd-main/update
+4. DnD Delete : `DELETE` - /api/v1/dnd-main/delete
 
 ### 달력 위젯 api 
-1. Get team Member List
-2. Set Alarm Event
-3. Delete Alarm Event
-4. Update Alarm Event 
+1. Get team Member List : `GET` - /api/v1/dnd-sub/calendar/team-list
+2. Set Alarm Event : `POST` - /api/v1/dnd-sub/calendar/set-alarm
+3. Delete Alarm Event : `DELETE` - /api/v1/dnd-sub/delete-alarm
+4. Update Alarm Event  : `POST` - /api/v1/dnd-sub/update-alarm
 
 ### 게시판 위젯 api
+- 담당자들의 논의 후 결정
 
 ### 공지사랑 위젯 api
+- 담당자들 논의 후 최신화
 
 ### 그림 api  
 1. Upload image
 2. Change image
-e 
-
-## 다른 모듈과 상호작용 포인트
-### 프로필 모듈 
-- 상대방 프로필 탐색 메소드 필요
-
-### 팀 모듈 
-- 팀 참여자 ID 탐색 메소드 필요
-
-### 알람 모듈
-- 알림 DB 쪽으로 쪽지 내용을 전달하기 위한 메소드 필요 
+3. delete image 
