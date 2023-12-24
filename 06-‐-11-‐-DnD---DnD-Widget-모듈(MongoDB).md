@@ -131,8 +131,8 @@ widget: {
 ### 달력 위젯 api 
 1. Get team Member List : `GET` - /api/v1/dnd-sub/calendar/team-list
 2. Set Alarm Event : `POST` - /api/v1/dnd-sub/calendar/set-alarm
-3. Delete Alarm Event : `DELETE` - /api/v1/dnd-sub/delete-alarm
-4. Update Alarm Event  : `POST` - /api/v1/dnd-sub/update-alarm
+3. Delete Alarm Event : `DELETE` - /api/v1/dnd-sub/calendar/delete-alarm
+4. Update Alarm Event  : `POST` - /api/v1/dnd-sub/calendar/update-alarm
 
 ### 게시판 위젯 api
 - 담당자들의 논의 후 결정
