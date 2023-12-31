@@ -53,8 +53,8 @@
 2. DnD Service : 기본적인 DnD CRUD의 비즈니스 로직을 담당함.
 3. TeamDnD Repository : team 페이지의 DnD UI 저장소
 4. PeerLogDnD epository : Pearlog 페이지의 DnD UI 저장소
-5. DnD widget Controller : DnD의 위젯의 api 를 담당함. 
-6. DnD Widget Serivce : DnD의 위젯의 비즈니스 로직을 담당함. 
+5. DnD Sub Controller : DnD의 위젯의 api 를 담당함. 
+6. DnD Sub Serivce : DnD의 위젯의 비즈니스 로직을 담당함. 
 
 ### 데이터 모델 
 1. TeamDnD
