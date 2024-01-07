@@ -78,7 +78,7 @@
   - tag : tag 알림 그룹화용 식별자
   - vibrate : 진동 패턴 정의 숫자 배열
 
-1. AlarmList 
+1. ~AlarmList~notification 
   - id : LONG, 알림 이벤트에 대한 고유 키
   - title : String, 메시지 제목 
   - message : String, 메시지 본문
@@ -97,11 +97,11 @@
   - createdAt(BaseEntity)
   - updatedAt(BaseEntity)
 
-2. AlarmDeletedAll
+2. ~AlarmDeletedAll~notification-target
   - id : AlarmId + UserId : 복합키로 생성하는 ID, 삭제 요청이 왔을 경우 기록하는데 사용한다. 
   - alarmId : 연결되는 알람과 연결시킴
 
-3. AlarmSubscription
+3. ~AlarmSubscription~notification-subscription
   - id : 고유키
   - userId : 사용자 계정
   - subscriptionKey : 구독하는데 사용되는 고유 키
