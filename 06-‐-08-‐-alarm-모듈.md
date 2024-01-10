@@ -83,7 +83,8 @@
   - title : String, 메시지 제목 
   - message : String, 메시지 본문
   - targetType : Enum, 메시지 종류(전체, 일정 부분)
-  - target : List<Long>, userId 리스트, 대상목록을 가리키며, 전체 메시지인 경우 null 이 된다. 
+  - ~target : List<Long>, userId 리스트, 대상목록을 가리키며, 전체 메시지인 경우 null 이 된다.~
+  - List<NotificationTarget> targets : 대상 목록 
   - linkData : String, 리다이렉션을 위한 URL 데이터
   - sended : Enum, PWA로 보내졌는지 여부 확인용
   - priority : Enum, 우선순위를 통해 스케쥴링, 강제우선, 당장 보내야 하는 것을 구분하는 용도 
