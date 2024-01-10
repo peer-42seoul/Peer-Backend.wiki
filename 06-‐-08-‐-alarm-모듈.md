@@ -99,8 +99,11 @@
   - updatedAt(BaseEntity)
 
 2. ~AlarmDeletedAll~notification-target
-  - id : AlarmId + UserId : 복합키로 생성하는 ID, 삭제 요청이 왔을 경우 기록하는데 사용한다. 
-  - alarmId : 연결되는 알람과 연결시킴
+  - ~id : AlarmId + UserId : 복합키로 생성하는 ID, 삭제 요청이 왔을 경우 기록하는데 사용한다.~
+  - ~alarmId : 연결되는 알람과 연결시킴~
+  - id
+  - notificationId
+  - userId
 
 3. ~AlarmSubscription~notification-subscription
   - id : 고유키
