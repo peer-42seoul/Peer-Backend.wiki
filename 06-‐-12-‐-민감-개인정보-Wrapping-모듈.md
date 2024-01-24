@@ -55,3 +55,32 @@ Json 방식의 Web Token으로 오픈소스이며 RFC7519 부터 표준화된 �
 
 ![내부 로직 설명도](https://github.com/peer-42seoul/Peer-Backend/assets/80471693/9fe75b46-96bc-4134-93e8-54b2bcb40ce2)
 
+## 프론트 진행 순서 예시 
+(1) /api/v1/main/init 을 요청하고 secret 과 code 를 받는다
+<img width="1083" alt="스크린샷 2024-01-24 09 24 24" src="https://github.com/peer-42seoul/Peer-Backend/assets/80471693/a3f776f0-e31e-4333-afc8-48aba93a2bb6">
+
+(2) JWT 토큰을 발행하는데 있어 다음처럼 지정한다. 
+  - alg : HS256
+  - typ : JWT
+  - payload : 
+    ```json
+    {
+        "apiType": XXX // number 값
+    }
+    ```
+  - verify signature : 받은 secret 값을 입력 
+<img width="1002" alt="스크린샷 2024-01-24 09 39 22" src="https://github.com/peer-42seoul/Peer-Backend/assets/80471693/0ed3de8f-7ef1-4a86-8ad3-eb6fcba8bbe5">
+
+(3) 그렇게 생성된 토큰 값, code 를 다시 `api/v1/main/get` 으로 `POST` 로 전달한다. 
+<img width="1083" alt="스크린샷 2024-01-24 09 40 21" src="https://github.com/peer-42seoul/Peer-Backend/assets/80471693/449ace4f-7430-4478-9b84-6ebe29d336a8">
+
+(4) 서버에서 제공해주는 `seed`와 `code` 를 다시 받는다. 그리곤 요청할 api body Json 값은 payload 에 넣어 준 뒤, 동일하게 `seed` 는 verify signature 로 넣어서 JWT 토큰을 만든다. 
+<img width="1002" alt="스크린샷 2024-01-24 09 43 00" src="https://github.com/peer-42seoul/Peer-Backend/assets/80471693/4ebd7f74-d053-410d-bcf1-23b7891ab2da">
+
+(5) 생성된 Token과 code 를 다시 `api/v1/main/receive/ 으로 `POST` 로 전달한다. 
+기존 지정한 API의 대응값이 전달되며 데이터 교환은 종료 된다. 
+이때 주의 사항은 다음과 같다. 
+  - 기존의 API가 AccessToken 을 필요한 경우 마찬가지로 첨부해줘야 한다. 
+  - AccesToken이 만료가 되거나, 잘못된 apiType을 집어 넣거나, 집어넣어야 할 데이터가 비정상이어서 성공 외의 결과를 받으면 최초 1번 액션으로 돌아가야 한다. 
+<img width="1083" alt="스크린샷 2024-01-24 09 45 24" src="https://github.com/peer-42seoul/Peer-Backend/assets/80471693/75c9fa1d-db60-457b-8b86-d70fcc30aae6">
+
